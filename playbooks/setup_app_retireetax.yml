@@ -15,7 +15,7 @@
     - name: Install public Docker Container from GitHub Container Registry
       community.docker.docker_container:
         name: retireetax
-        image: ghcr.io/wolfpaulus/retiree-tax:latest
+        image: ghcr.io/wolfpaulus/rtx27:latest
         docker_host: "{{ docker_host }}"
         labels:
           com.centurylinklabs.watchtower.enable: "true"

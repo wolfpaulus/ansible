@@ -9,7 +9,7 @@
 # Check here for more details: https://wolfpaulus.com/flare
 # Since setup_cnames.yml requires that cloudflared is installed on the hosts, this playbook should be run before the setup_cnames.yml playbook.
 #
-# PLEASE NOTE: It's OK if the last step, starting the tunnel' originally fails because no ingress rules have been defined yet.
+# PLEASE NOTE: It's OK if the last step, starting the tunnel' originally fails, because no ingress rules have been defined yet.
 
 - name: Install cloudflared
   hosts: alpha,beta
