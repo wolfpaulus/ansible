@@ -44,25 +44,6 @@
 #         name: cloudflared
 #         state: restarted
 
-- name: Setup ingress rules for the beta tunnel.
-  hosts: beta
-  become: true
-  tasks:
-    - name: Create the config file for cloudflared and define the ingress rules for the beta tunnel
-      ansible.builtin.copy:
-        dest: "/etc/cloudflared/config.yml"
-        content: |
-          tunnel: {{ tunnel_id }}
-          credentials-file: /etc/cloudflared/cred.json
-          logfile: /var/log/cloudflared.log
-          loglevel: warn
-          ingress: # ingress rules for the tunnel
-        mode: "0440"
-
-    - name: Start the tunnel.
-      ansible.builtin.service:
-        name: cloudflared
-        state: restarted
 # - name: Setup ingress rules for the apollo tunnel.
 #   hosts: apollo
 #   become: true
